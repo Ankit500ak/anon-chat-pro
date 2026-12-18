@@ -1,0 +1,6 @@
+SocksPort 0
+HiddenServiceDir /var/lib/tor/anon_chat/
+HiddenServicePort 80 127.0.0.1:3000
+HiddenServiceVersion 3
+Log notice stdout
+DataDirectory /var/lib/tor
