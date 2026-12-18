@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    ports: ["3000:3000"]
+    restart: unless-stopped
+    read_only: true
+    security_opt: [no-new-privileges:true]
+  tor:
+    image: osminogin/tor-simple
+    volumes:
+      - tor-data:/var/lib/tor
+      - ./torrc:/etc/tor/torrc:ro
+    network_mode: "service:app"
+    restart: unless-stopped
+volumes:
+  tor-data:
