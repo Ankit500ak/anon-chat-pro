@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    logging: {driver: "none"}
+    networks: [internal]
+    expose: ["3000"]
+  tor:
+    image: alpine:latest
+    restart: unless-stopped
+    command: sh -c "apk add --no-cache tor >/dev/null && tor -f /etc/tor/torrc"
+    volumes:
+      - ./torrc:/etc/tor/torrc:ro
+      - tor-data:/var/lib/tor
+    logging: {driver: "none"}
+    networks: [internal, external]
+    depends_on: [app]
+networks:
+  internal: {internal: true}
+  external: {}
+volumes: {tor-data: {}}
